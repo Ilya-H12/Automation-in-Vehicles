@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation in Vehicles – Group 3</title>
+  <style>
+    :root {
+      --bg-dark: #050816;
+      --bg-card: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: #22c55e;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2933;
+      --chip-bg: #111827;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.55);
+      --radius-xl: 18px;
+      --radius-2xl: 26px;
+      --transition-fast: 180ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 52%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(20px);
+      background: linear-gradient(to bottom, rgba(2,6,23,0.95), rgba(2,6,23,0.7), transparent);
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #a5b4fc 0, #4f46e5 38%, #22c55e 100%);
+      box-shadow: 0 0 0 1px rgba(129,140,248,0.35), 0 16px 35px rgba(37,99,235,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .nav-title-main {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .nav-title-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.2);
+    }
+
+    .chip-pill {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(129,140,248,0.6);
+      color: #c7d2fe;
+      font-size: 0.73rem;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 1.25rem;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: radial-gradient(circle at 0 0, rgba(96,165,250,0.45), transparent 55%), rgba(15,23,42,0.8);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #cbd5f5;
+      margin-bottom: 0.8rem;
+    }
+
+    .eyebrow span {
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #a5b4fc, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-body {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      max-width: 36rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #9ca3af;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta dt {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: #6b7280;
+    }
+
+    .hero-meta dd {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      border: 1px solid rgba(148,163,184,0.38);
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.2), transparent 52%),
+                  radial-gradient(circle at bottom right, rgba(34,197,94,0.18), transparent 60%),
+                  rgba(15,23,42,0.95);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      min-height: 260px;
+    }
+
+    .hero-card-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .agenda-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .agenda-list {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+    }
+
+    .agenda-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+    }
+
+    .agenda-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #a5b4fc 0, #4f46e5 45%, #22c55e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #020617;
+    }
+
+    .status-pill {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      padding: 0.32rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(52,211,153,0.8);
+      color: #6ee7b7;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #6ee7b7;
+      box-shadow: 0 0 0 4px rgba(45,212,191,0.25);
+    }
+
+    .hero-meter {
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      margin-bottom: 0.45rem;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #a5b4fc, #38bdf8);
+      width: 70%;
+    }
+
+    .hero-callout {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(148,163,184,0.5);
+      margin-top: 0.7rem;
+      padding-top: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+      justify-content: space-between;
+    }
+
+    .hero-callout strong {
+      color: #e5e7eb;
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.25rem 2.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .col-main,
+    .col-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.18), transparent 55%),
+                  rgba(15,23,42,0.96);
+      border: 1px solid rgba(75,85,99,0.85);
+      padding: 1.1rem 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-plain {
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(55,65,81,0.9);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.15rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      color: #cbd5f5;
+      background: rgba(15,23,42,0.94);
+      white-space: nowrap;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .card-body p + p {
+      margin-top: 0.5rem;
+    }
+
+    .subheading {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.35rem;
+    }
+
+    ul.bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 0.15rem;
+    }
+
+    ul.bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    ul.bullets li::before {
+      content: "";
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.35);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #9ca3af;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 0.4rem;
+    }
+
+    .kv-table thead {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    .kv-table th,
+    .kv-table td {
+      padding: 0.4rem 0.45rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(51,65,85,0.9);
+    }
+
+    .kv-table tbody tr:last-child th,
+    .kv-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.75rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(129,140,248,0.7);
+      color: #e5e7eb;
+      margin-top: 0.35rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #a5b4fc;
+    }
+
+    .footnote {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .footnote strong {
+      color: #e5e7eb;
+    }
+
+    footer {
+      border-top: 1px solid rgba(31,41,55,0.95);
+      padding: 1.2rem 1.25rem 1.6rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    footer span {
+      color: #e5e7eb;
+    }
+
+    /* Anchor sections for quick navigation */
+    section {
+      scroll-margin-top: 80px;
+    }
+      html {
+      scroll-behavior: smooth;
+    }
+
+    .scroll-prompt {
+      max-width: 1120px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.25rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      opacity: 0.85;
+    }
+
+    .scroll-prompt span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scroll-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(148,163,184,0.7), transparent);
+    }
+
+    .section {
+      width: 100%;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-alt {
+      background: radial-gradient(circle at top, rgba(15,23,42,0.85), rgba(3,7,18,0.98));
+      border-top: 1px solid rgba(31,41,55,0.9);
+      border-bottom: 1px solid rgba(31,41,55,0.9);
+    }
+
+    .section-strong {
+      background: radial-gradient(circle at top left, #111827, #020617 55%, #000 100%);
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .section-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .section {
+        padding: 3.5rem 1.25rem;
+      }
+    }
+
+    .section-copy {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title span {
+      background: linear-gradient(120deg, #a5b4fc, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-text {
+      color: #d1d5db;
+      margin-bottom: 1rem;
+    }
+
+    .section-text p + p {
+      margin-top: 0.55rem;
+    }
+
+    .section-media {
+      border-radius: 24px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.25), transparent 55%),
+                  rgba(15,23,42,0.96);
+      padding: 1.2rem 1.1rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .section-media h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-media ul {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .section-media ul li {
+      display: flex;
+      gap: 0.45rem;
+      align-items: flex-start;
+    }
+
+    .section-media ul li::before {
+      content: "";
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.35);
+    }
+
+    .section-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #9ca3af;
+    }
+
+    .section-full {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-full .kv-table {
+      margin-top: 0.75rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Anchor sections for quick navigation */
+    section {
+      scroll-margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <div class="nav">
+        <div class="nav-left">
+          <div class="logo">AV</div>
+          <div class="nav-title">
+            <div class="nav-title-main">Automation in Vehicles</div>
+            <div class="nav-title-sub">BUS 237 – Group 3 Report</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <span class="chip">
+            <span class="chip-dot"></span>
+            Live Overview
+          </span>
+          <span class="chip-pill">Level 0–4 Focus</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div>
+          <div class="eyebrow">
+            <span>AI on the Road</span>
+            <span>•</span>
+            <span>From Driver Assist to Autonomy</span>
+          </div>
+          <h1 class="hero-title">
+            An Overview of <span>Vehicular Automation</span>
+          </h1>
+          <p class="hero-body">
+            Modern vehicles are becoming software-defined machines. Using sensors, AI models, and connected platforms,
+            automation is steadily taking over driving tasks – from basic lane-keeping to near-autonomous operation.
+            This page summarizes how the technology works, the cost and regulatory headwinds today, and what it means for
+            human drivers.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Sensing: LiDAR, radar, multicamera vision</span>
+            <span class="tag">Onboard AI &amp; cloud updates</span>
+            <span class="tag">Human–automation handoff</span>
+            <span class="tag">Cost &amp; regulation lenses</span>
+          </div>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>BUS 237 – Introduction to Business Technology Management</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>Ilia • Grady • David • Rayan</dd>
+            </div>
+            <div>
+              <dt>Scope</dt>
+              <dd>Technical, economic &amp; human factors</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-grid">
+            <div>
+              <div class="agenda-title">Agenda</div>
+              <ul class="agenda-list">
+                <li><span class="agenda-badge">1</span>Overview: What vehicle automation is</li>
+                <li><span class="agenda-badge">2</span>How AI sees the road &amp; makes decisions</li>
+                <li><span class="agenda-badge">3</span>Regulation, safety &amp; accountability</li>
+                <li><span class="agenda-badge">4</span>Cost of automation over time</li>
+                <li><span class="agenda-badge">5</span>Human interaction &amp; trust</li>
+                <li><span class="agenda-badge">6</span>Cybersecurity &amp; future impact</li>
+              </ul>
+            </div>
+            <div>
+              <div class="status-pill">
+                <span class="status-dot"></span>
+                Canadian market: early-stage automation
+              </div>
+              <p class="hero-meter">
+                <strong>Automation cost premium (2025):</strong>
+                $4k–$7k to manufacture • $10k–$18k at retail
+                <span class="meter-track"><span class="meter-fill"></span></span>
+              </p>
+              <p class="hero-callout">
+                <span><strong>Today:</strong> Premium, low-volume feature for higher-end trims.</span>
+                <span><strong>By 2035+:</strong> Standardized, cheaper, and widely deployed.</span>
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- MAIN LAYOUT -->
+      <div class="scroll-prompt">
+        <span>Scroll to explore automation in vehicles</span>
+        <span class="scroll-line"></span>
+      </div>
+
+      <!-- Overview & how it works -->
+      <section id="overview" class="section">
+        <div class="section-inner">
+          <div class="section-copy reveal">
+            <div class="section-kicker">Overview</div>
+            <h2 class="section-title">How <span>vehicle automation</span> actually works</h2>
+            <div class="section-text">
+              <p>
+                Vehicle automation is built on a stack of <strong>sensing instruments</strong> (cameras, radar, LiDAR)
+                and <strong>AI software</strong> tightly integrated with the vehicle’s control systems. Together they
+                continuously monitor the environment, interpret what is happening, and issue steering, braking, and
+                acceleration commands.
+              </p>
+              <p>
+                These systems handle both simple tasks like maintaining lane position or following a set speed, and
+                more complex behaviors such as adapting to traffic patterns, predicting other drivers’ moves, and
+                choosing safe maneuvers in real time. Over time, data from millions of kilometres of driving is used to
+                retrain and refine the underlying models.
+              </p>
+            </div>
+            <div class="section-tags">
+              <span class="section-tag">Perception: cameras, radar, LiDAR</span>
+              <span class="section-tag">Decision-making with onboard AI</span>
+              <span class="section-tag">Actuation: steering, braking, throttle</span>
+            </div>
+          </div>
+
+          <aside class="section-media reveal">
+            <h3>From driver assist to autonomy</h3>
+            <ul>
+              <li><strong>Level 0:</strong> no automation – the driver performs all tasks.</li>
+              <li><strong>Level 1:</strong> a single assist feature (e.g., adaptive cruise control).</li>
+              <li><strong>Level 2:</strong> combined assist (lane keeping + speed control) but the driver must monitor.</li>
+              <li><strong>Level 3–4:</strong> conditional and high automation on defined roads or within set conditions.</li>
+            </ul>
+            <div class="section-tags" style="margin-top:0.8rem;">
+              <span class="section-tag">See → interpret → decide → act → learn</span>
+              <span class="section-tag">Continuous data feedback</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Cost over time -->
+      <section id="cost" class="section section-alt">
+        <div class="section-full reveal">
+          <div class="section-kicker">Economics</div>
+          <h2 class="section-title">Cost of <span>vehicle automation</span> over time</h2>
+          <div class="section-text">
+            <p>
+              Today’s automation stack is expensive because of specialized sensors, powerful compute, and the cost of
+              validating and maintaining safety‑critical software. As adoption scales and hardware is standardized, the
+              same components start to commoditize and the automation premium drops.
+            </p>
+          </div>
+
+          <table class="kv-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Est. manufacturing uplift</th>
+                <th>Est. consumer uplift</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>2025</th>
+                <td>$4k–$7k</td>
+                <td>$10k–$18k</td>
+                <td>Early‑stage, low volume, sensors expensive</td>
+              </tr>
+              <tr>
+                <th>2035</th>
+                <td>$2k–$4k</td>
+                <td>$5k–$8k</td>
+                <td>Economies of scale and tighter integration</td>
+              </tr>
+              <tr>
+                <th>2045</th>
+                <td>$1k–$2k</td>
+                <td>$3k–$5k</td>
+                <td>Advanced automation becomes a common feature</td>
+              </tr>
+              <tr>
+                <th>2055</th>
+                <td>$0.5k–$1k</td>
+                <td>$1k–$3k</td>
+                <td>Automation largely commoditized</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="footnote" style="margin-top:0.9rem;">
+            Long‑term trend: automation behaves like any other advanced option package – cheaper and more standard over
+            time, while safety and comfort per dollar improve.
+          </p>
+        </div>
+      </section>
+
+      <!-- Regulation & liability -->
+      <section id="regulation" class="section section-strong">
+        <div class="section-inner">
+          <div class="section-copy reveal">
+            <div class="section-kicker">Barriers & Regulation</div>
+            <h2 class="section-title">Why Canada isn’t full of <span>self‑driving cars</span> yet</h2>
+            <div class="section-text">
+              <p>
+                In Canada, the regulatory environment is deliberately conservative. Federal rules govern how vehicles
+                are designed, built, and imported, enforcing strict safety and privacy requirements. Provincial
+                legislation, such as British Columbia’s <em>Motor Vehicle Act</em>, determines how those vehicles are
+                allowed to operate on public roads.
+              </p>
+              <p>
+                Most legal frameworks still assume a human is ultimately in charge, even when automation is active.
+                That slows down full autonomy, but it also forces vendors to design for safety, transparency, and
+                robust system limits.
+              </p>
+            </div>
+          </div>
+
+          <aside class="section-media reveal">
+            <h3>Regulatory snapshot (today)</h3>
+            <ul>
+              <li>Federal safety framework for physical integrity and data privacy.</li>
+              <li>BC prohibits Level 3–5 automated vehicles on public roads outside approved pilots.</li>
+              <li>Level 0–2 systems still keep the driver legally responsible for safe operation.</li>
+            </ul>
+            <div class="section-tags" style="margin-top:0.8rem;">
+              <span class="section-tag">Cautious deployment</span>
+              <span class="section-tag">Pilot projects first</span>
+              <span class="section-tag">Shared liability: drivers & OEMs</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Human factors -->
+      <section id="human" class="section">
+        <div class="section-inner">
+          <div class="section-copy reveal">
+            <div class="section-kicker">Human Factors</div>
+            <h2 class="section-title">How drivers <span>perceive and trust</span> automation</h2>
+            <div class="section-text">
+              <p>
+                Technical performance is only half of the safety equation. The actual outcome depends on how people
+                <strong>think</strong> automation works, how much they trust it, and how quickly they can take back
+                control when something unexpected happens.
+              </p>
+              <p>
+                If drivers under‑trust automation, they may never use it; if they over‑trust it, they may disengage
+                completely and react too slowly during critical take‑over moments.
+              </p>
+            </div>
+          </div>
+
+          <aside class="section-media reveal">
+            <h3>Inside the vehicle</h3>
+            <ul>
+              <li><strong>Lack of trust:</strong> reduces usage and potential safety benefits.</li>
+              <li><strong>Over‑trust:</strong> treating Level 2 as "self‑driving" and failing to monitor the road.</li>
+              <li><strong>Transition of control:</strong> drivers may need 5–8 seconds to regain full awareness.</li>
+              <li>
+                Clear HMI design (dash visuals, haptics, alerts) is critical so drivers always know who is in charge –
+                them or the system.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Cybersecurity & future impact -->
+      <section id="future" class="section section-alt">
+        <div class="section-inner">
+          <div class="section-copy reveal">
+            <div class="section-kicker">Cybersecurity & Future Impact</div>
+            <h2 class="section-title">When cars become <span>connected computers</span></h2>
+            <div class="section-text">
+              <p>
+                Automation makes vehicles more connected – and therefore more exposed. Onboard networks, over‑the‑air
+                updates, and sensor‑rich systems create new ways for things to go wrong, both accidentally and through
+                malicious attacks.
+              </p>
+              <p>
+                Over the next few decades, automation will likely move from a premium differentiator to a standard
+                feature, with higher levels of autonomy available in tightly defined domains such as highways and
+                geo‑fenced city zones.
+              </p>
+            </div>
+          </div>
+
+          <aside class="section-media reveal">
+            <h3>Risk & mitigation</h3>
+            <ul>
+              <li><strong>Malicious threats:</strong> attempts to alter behaviour or steal sensitive driver data.</li>
+              <li><strong>Unintentional failures:</strong> software bugs or flawed logic at high speed.</li>
+              <li>
+                <strong>Mitigation:</strong> secure update pipelines, strong testing, redundancy, and safe fall‑back
+                behaviours (controlled slow‑down and pull‑over).
+              </li>
+              <li>
+                The winners will combine technical excellence with safety, transparency, and a strong regulatory
+                posture.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <span>Automation in Vehicles – BUS 237 Group 3</span> · An academic overview of technical, economic, and
+        human‑factor dimensions of vehicular automation.
+      </div>
+      <!--
+      DEPLOYMENT INSTRUCTIONS (GitHub + Netlify)
+
+      1. Save this file as: index.html
+
+      2. Create a new GitHub repository (public is fine for Netlify):
+         - Go to https://github.com/new
+         - Repository name: automation-in-vehicles (or similar)
+         - Do NOT add any starter files; you can, but simplest is to push locally.
+
+      3. On your computer:
+         - Create a folder (e.g., automation-in-vehicles-site)
+         - Put index.html inside that folder
+         - In that folder, run:
+
+             git init
+             git add index.html
+             git commit -m "Initial site for Automation in Vehicles"
+             git branch -M main
+             git remote add origin https://github.com/<your-username>/<repo-name>.git
+             git push -u origin main
+
+      4. Deploy with Netlify:
+         - Log in to https://app.netlify.com/
+         - Click "Add new site" → "Import an existing project"
+         - Choose GitHub, authorize, and select your new repository
+         - Build settings: since this is a static HTML file, leave build command empty and use "/" as publish directory
+         - Deploy the site. Netlify will give you a URL you can share.
+
+      5. To update the site later:
+         - Edit index.html locally
+         - Commit and push changes to GitHub
+         - Netlify will auto‑redeploy on every push to main.
+      -->
+    </footer>
+  </div>
+  <script>
+    // Simple scroll-based reveal animation for sections
+    document.addEventListener('DOMContentLoaded', function () {
+      const revealEls = document.querySelectorAll('.reveal');
+
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: show everything if browser is very old
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+
+      revealEls.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
